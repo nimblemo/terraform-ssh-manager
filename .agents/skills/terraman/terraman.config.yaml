@@ -1,0 +1,4 @@
+workDir: ".terraman"
+stateFile: "state.json"
+configFile: "config.yaml"
+terraformBin: "terraform"
