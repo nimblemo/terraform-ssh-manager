@@ -3,7 +3,8 @@
 # Validation script using official skills-ref library
 # https://github.com/agentskills/agentskills/tree/main/skills-ref
 
-SKILLS_DIR="skills"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILLS_DIR="$SCRIPT_DIR/skills"
 SKILLS_REF_DIR="/tmp/agentskills/skills-ref"
 
 echo "🔍 Validating Skills Using Official skills-ref Library"
@@ -29,17 +30,25 @@ if [ ! -d "$SKILLS_REF_DIR/.venv" ]; then
     else
         echo "Using pip to install..."
         python3 -m venv .venv
-        source .venv/bin/activate
+        if [ -f ".venv/Scripts/activate" ]; then
+            source .venv/Scripts/activate
+        else
+            source .venv/bin/activate
+        fi
         pip install -e .
     fi
     echo ""
 fi
 
 # Activate the virtual environment
-source "$SKILLS_REF_DIR/.venv/bin/activate"
+if [ -f "$SKILLS_REF_DIR/.venv/Scripts/activate" ]; then
+    source "$SKILLS_REF_DIR/.venv/Scripts/activate"
+else
+    source "$SKILLS_REF_DIR/.venv/bin/activate"
+fi
 
-# Return to the original directory
-cd "$(dirname "$0")"
+# Return to the script directory
+cd "$SCRIPT_DIR"
 
 # Track results
 PASSED=0

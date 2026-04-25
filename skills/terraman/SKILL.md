@@ -1,6 +1,6 @@
 ---
 name: terraman
-description: Creation, configuration, and management of servers using terraform-provider-system. Triggers on "manage server", "setup server", "terraman".
+description: Creation, configuration, and management of servers using terraform-provider-system. Use when you need to "manage server", "setup server", or mention "terraman".
 allowed-tools: Agent, AskUserQuestion, Read, Write, Bash, Glob, Grep, RunCommand
 ---
 
