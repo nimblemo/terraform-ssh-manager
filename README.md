@@ -4,7 +4,7 @@
   <img src="https://img.icons8.com/color/96/000000/console.png" height="150" alt="SSH / Terminal" />
 </p>
 
-<h1 align="center">🌍 Terraman</h1>
+<h1 align="center">🌍 Terraform SSH Manager</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform" />
@@ -13,14 +13,14 @@
   <img src="https://img.shields.io/badge/Infrastructure_as_Code-00C7B7?style=for-the-badge&logo=terraform&logoColor=white" alt="IaC" />
 </p>
 
-> **Terraman** is a vibrant and powerful tool (skill) for automated creation, configuration, and management of VPS servers using the `terraform-provider-system` provider. Operate in both **interactive mode** 🗣️ and **declarative mode** 📜 based on pre-defined configurations!
+> **Terraform SSH Manager** is a vibrant and powerful tool (skill) for automated creation, configuration, and management of VPS servers using the `terraform-provider-system` provider. Operate in both **interactive mode** 🗣️ and **declarative mode** 📜 based on pre-defined configurations!
 
 ---
 
 ## ✨ Key Features
 
 - 🎯 **Single Source of Truth:** All server and module configurations are described in a single file (`config.yaml`), orchestrating the entire process.
-- 🤖 **Interactive Fallback:** Missing configuration? No problem! Terraman automatically launches a requirement-gathering dialog and generates the necessary files for you.
+- 🤖 **Interactive Fallback:** Missing configuration? No problem! Terraform SSH Manager automatically launches a requirement-gathering dialog and generates the necessary files for you.
 - ⚡ **Auto-Setup Magic:** The skill automatically installs the `terraform` binary (if not present) and downloads the required provider.
 - 🛡️ **Environment Isolation:** All working files (`.tf`, `state.json`, configurations) are neatly stored in an isolated working directory (`workDir`), keeping your project root pristine.
 
@@ -69,7 +69,7 @@ infrastructure:
 ```text
 . (Your Project Root)
 └── [workDir]/
-    ├── terraman.config.yaml       # Base skill settings
+    ├── terraform-ssh-manager.config.yaml       # Base skill settings
     ├── config.yaml                # Main server config (Single source of truth)
     ├── main.tf                    # Generated Terraform code
     ├── variables.tf               # Terraform variables

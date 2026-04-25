@@ -1,19 +1,19 @@
 ---
-name: terraman
-description: Creation, configuration, and management of servers using terraform-provider-system. Use when you need to "manage server", "setup server", or mention "terraman".
+name: terraform-ssh-manager
+description: Creation, configuration, and management of servers using terraform-provider-system. Use when you need to "manage server", "setup server", or mention "terraform-ssh-manager".
 allowed-tools: Agent, AskUserQuestion, Read, Write, Bash, Glob, Grep, RunCommand
 ---
 
-# Terraman
+# Terraform SSH Manager
 
-Creation, configuration, and management of VPS servers using the `https://github.com/neuspaces/terraform-provider-system` provider. The skill can operate in either interactive mode (via dialog) or based on existing configuration files (defined in `terraman.config.yaml`).
+Creation, configuration, and management of VPS servers using the `https://github.com/neuspaces/terraform-provider-system` provider. The skill can operate in either interactive mode (via dialog) or based on existing configuration files (defined in `terraform-ssh-manager.config.yaml`).
 
 ## Config & Module Approach
 
-1. **Config**: Variables from `terraman.config.yaml`. The `configFile` (`config.yaml`) in `workDir` is the **single source of truth**.
-2. **Init**: Upon first activation, `terraman.config.yaml` is copied to `workDir`. Paths are absolute.
+1. **Config**: Variables from `terraform-ssh-manager.config.yaml`. The `configFile` (`config.yaml`) in `workDir` is the **single source of truth**.
+2. **Init**: Upon first activation, `terraform-ssh-manager.config.yaml` is copied to `workDir`. Paths are absolute.
 3. **Isolation**: `config.yaml`, `.tf`, `state.json`, and plans are stored in the root of `workDir`. Module artifacts (scripts, service configs) are in module subdirectories (e.g., `workDir/ufw/`).
-4. **State**: The orchestrator reads `terraman.config.yaml` and saves variables to `${workDir}/${stateFile}`. These variables are passed to Actions.
+4. **State**: The orchestrator reads `terraform-ssh-manager.config.yaml` and saves variables to `${workDir}/${stateFile}`. These variables are passed to Actions.
 
 ## Design Principles
 
@@ -36,7 +36,7 @@ Creation, configuration, and management of VPS servers using the `https://github
 
 | Document | Purpose | Priority |
 |----------|---------|----------|
-| [specs/terraman-requirements.md](specs/terraman-requirements.md) | Skill requirements and file formats | **P0 - Highest** |
+| [specs/terraform-ssh-manager-requirements.md](specs/terraform-ssh-manager-requirements.md) | Skill requirements and file formats | **P0 - Highest** |
 | [specs/action-catalog.md](specs/action-catalog.md) | Catalog of available actions | P1 |
 
 ---
@@ -44,7 +44,7 @@ Creation, configuration, and management of VPS servers using the `https://github
 ## Execution Flow
 
 1. **Phase 0**: Specifications (`specs/`).
-2. **Init Config**: Create `workDir`, copy `terraman.config.yaml`, resolve absolute paths.
+2. **Init Config**: Create `workDir`, copy `terraform-ssh-manager.config.yaml`, resolve absolute paths.
 3. **Init State**: Check `configFile` (gather requirements if missing).
 4. **Ensure Terraform**: Check for or auto-download the `terraform` binary.
 5. **Setup Provider**: Install `terraform-provider-system`.
@@ -56,7 +56,7 @@ Creation, configuration, and management of VPS servers using the `https://github
 ## Directory Setup
 
 ```javascript
-// Use workDir from loaded terraman.config.yaml
+// Use workDir from loaded terraform-ssh-manager.config.yaml
 const absoluteWorkDir = resolve(cwd(), config.workDir);
 
 Bash(`mkdir -p "${absoluteWorkDir}"`);
@@ -67,7 +67,7 @@ Bash(`mkdir -p "${absoluteWorkDir}"`);
 ```text
 . (Current project)
 └── [workDir]/
-    ├── terraman.config.yaml
+    ├── terraform-ssh-manager.config.yaml
     ├── [configFile]       (Single source of truth, e.g., config.yaml)
     ├── main.tf
     ├── variables.tf
@@ -83,7 +83,7 @@ Bash(`mkdir -p "${absoluteWorkDir}"`);
 
 | Phase | Document | Purpose | When to Use |
 |-------|----------|---------|-------------|
-| 0: Specification Study | [specs/terraman-requirements.md](specs/terraman-requirements.md) | Study requirements | Before starting work |
+| 0: Specification Study | [specs/terraform-ssh-manager-requirements.md](specs/terraform-ssh-manager-requirements.md) | Study requirements | Before starting work |
 | Init (Pre-planning) | [phases/actions/action-init.md](phases/actions/action-init.md) | Initialization and requirement gathering | At start or when files are missing |
 | Recheck | [phases/actions/action-recheck-diff.md](phases/actions/action-recheck-diff.md) | Check for configuration changes | If configuration files have changed |
 | Setup | [phases/actions/action-setup-provider.md](phases/actions/action-setup-provider.md) | Provider installation | If the provider is not yet installed |

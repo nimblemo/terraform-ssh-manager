@@ -6,18 +6,18 @@ Guidelines for AI agents working in this repository.
 
 This repository contains **Agent Skills** for AI agents following the [Agent Skills specification](https://agentskills.io/specification.md). Skills install to `.agents/skills/` (the cross-agent standard). This repo also serves as a **Claude Code plugin marketplace** via `.claude-plugin/marketplace.json`.
 
-- **Name**: Terraman Skill
-- **Creator**: Terraman Authors
+- **Name**: Terraform SSH Manager Skill
+- **Creator**: Terraform SSH Manager Authors
 - **License**: MIT
 
 ## Repository Structure
 
 ```
-terraman-skill/
+terraform-ssh-manager-skill/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude Code plugin marketplace manifest
 ├── skills/                # Agent Skills
-│   └── terraman/
+│   └── terraform-ssh-manager/
 │       └── SKILL.md       # Required skill file
 ├── CONTRIBUTING.md
 ├── LICENSE

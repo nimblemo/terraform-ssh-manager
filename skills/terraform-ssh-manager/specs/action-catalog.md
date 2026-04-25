@@ -1,6 +1,6 @@
 # Action Catalog
 
-Catalog of available actions for `terraman`.
+Catalog of available actions for `terraform-ssh-manager`.
 
 - `action-init`: Initialization, checking `configFile` (single source of truth) or interactive gathering in `workDir`.
 - `action-ensure-terraform`: Checking availability or automatic download of `terraform` to the global folder `${config.workDir}/`.

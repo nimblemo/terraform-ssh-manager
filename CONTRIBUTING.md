@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to Terraman Skill! This guide will help you add new skills or improve existing ones.
+Thanks for your interest in contributing to Terraform SSH Manager Skill! This guide will help you add new skills or improve existing ones.
 
 ## Requesting a Skill
 

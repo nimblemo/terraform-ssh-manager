@@ -1,4 +1,4 @@
-workDir: ".terraman"
+workDir: ".terraform-ssh-manager"
 stateFile: "state.json"
 configFile: "config.yaml"
 terraformBin: "terraform"

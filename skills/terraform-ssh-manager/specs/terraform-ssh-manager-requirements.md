@@ -1,6 +1,6 @@
-# Terraman Requirements
+# Terraform SSH Manager Requirements
 
-Specification of requirements for the `terraman` skill and file formats.
+Specification of requirements for the `terraform-ssh-manager` skill and file formats.
 
 ## Input Data (Configuration)
 

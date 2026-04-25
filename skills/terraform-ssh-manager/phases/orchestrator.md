@@ -1,10 +1,10 @@
-# Orchestrator: Terraman
+# Orchestrator: Terraform SSH Manager
 
 Orchestrates infrastructure creation: checks configs, downloads `terraform`, generates `.tf`, and applies them.
 
 ## Config & State Management
 
-1. **Config Loading**: Check for `terraman.config.yaml` in `workDir` (default `.terraman/`). If missing — create `workDir` and copy the skill config. Resolve `workDir` to an absolute path from `cwd()`. Extract `configFile` (default `config.yaml`) - this is the single source of truth.
+1. **Config Loading**: Check for `terraform-ssh-manager.config.yaml` in `workDir` (default `.terraform-ssh-manager/`). If missing — create `workDir` and copy the skill config. Resolve `workDir` to an absolute path from `cwd()`. Extract `configFile` (default `config.yaml`) - this is the single source of truth.
 2. **State**: Save state and variables in `${workDir}/${config.stateFile}`. Update after each Action and pass to Actions.
 
 ## Decision Matrix
@@ -31,7 +31,7 @@ Orchestrates infrastructure creation: checks configs, downloads `terraform`, gen
 ## Boot Sequence
 
 1. Read arguments (`--auto-apply`, `--dry-run`).
-2. Copy `terraman.config.yaml` to `workDir`, resolve absolute paths.
+2. Copy `terraform-ssh-manager.config.yaml` to `workDir`, resolve absolute paths.
 3. Check `configFile` (SSOT) in `${workDir}`.
 4. `terraform -v` (download locally if missing).
 5. Read/create `state.json` (`currentPhase = "init"`).
